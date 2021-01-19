@@ -84,7 +84,7 @@ With the standard PID read policy.
 
 **8 jobs**
 
-fio
+fio seqread
 
 ```
 Run status group 0 (all jobs):
@@ -977,7 +977,7 @@ dstat
 
 **8 jobs**
 
-fio
+fio seqread
 
 ```
 Run status group 0 (all jobs):
