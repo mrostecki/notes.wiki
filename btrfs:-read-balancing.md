@@ -76,11 +76,45 @@ I/O size (minimum/optimal): 4096 bytes / 4096 bytes
 
 ```
 
+**fio**
+
+fio tests run with the following parameters:
+
+```
+[global]
+name=btrfs-raid1-seqread
+filename=btrfs-raid1-seqread
+rw=read
+bs=64k
+direct=1
+numjobs=8
+time_based=1
+runtime=900
+
+[file1]
+size=50G
+ioengine=libaio
+```
+
+```
+[global]
+name=btrfs-raid1-randread
+filename=btrfs-raid1-randread
+rw=randread
+bs=64k
+direct=1
+numjobs=8
+time_based=1
+runtime=9000
+
+[file1]
+size=50G
+ioengine=libaio
+```
+
 ### misc-next
 
 With the standard PID read policy.
-
-**1 job**
 
 **8 jobs**
 
