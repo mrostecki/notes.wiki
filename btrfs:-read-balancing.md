@@ -114,7 +114,7 @@ ioengine=libaio
 
 With the standard PID read policy.
 
-#### fio seqread
+#### fio seqread (direct=1)
 
 ```
 Run status group 0 (all jobs):
@@ -127,7 +127,7 @@ Run status group 0 (all jobs):
    READ: bw=481MiB/s (505MB/s), 35.5MiB/s-101MiB/s (37.2MB/s-106MB/s), io=423GiB (454GB), run=900001-900023msec
 ```
 
-#### dstat seqread
+#### dstat seqread (direct=1)
 
 ```
 ----system---- --dsk/sdb-- --dsk/sdc-- --dsk/sdd--
@@ -157,7 +157,7 @@ Run status group 0 (all jobs):
 
 ### read-balancing-sorted-6
 
-#### dstat direct=0
+#### dstat (direct=0)
 
 ```
 ----system---- --dsk/sdb-- --dsk/sdc-- --dsk/sdd--
@@ -197,7 +197,7 @@ Run status group 0 (all jobs):
 [...]
 ```
 
-#### fio seqread direct=1
+#### fio seqread (direct=1)
 
 ```
 Run status group 0 (all jobs):
@@ -210,7 +210,7 @@ Run status group 0 (all jobs):
    READ: bw=212MiB/s (223MB/s), 24.8MiB/s-27.9MiB/s (26.0MB/s-29.2MB/s), io=187GiB (200GB), run=900001-900063msec
 ```
 
-#### dstat seqread direct=1
+#### dstat seqread (direct=1)
 
 ```
 ----system---- --dsk/sdb-- --dsk/sdc-- --dsk/sdd--
