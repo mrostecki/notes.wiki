@@ -37,7 +37,11 @@ The second part is the policy which selects the mirror with the following steps:
 
 ## Benchmarks
 
-The following benchmarks are done on a raid1c3 array consisting of:
+### Environment
+
+#### Disks, machine
+
+Benchmarks are done on a raid1c3 array consisting of:
 
 ```
 # fdisk -l
@@ -73,10 +77,58 @@ Disk model: Crucial_CT256M55
 Units: sectors of 1 * 512 = 512 bytes
 Sector size (logical/physical): 512 bytes / 4096 bytes
 I/O size (minimum/optimal): 4096 bytes / 4096 bytes
-
 ```
 
-fio tests run with the following parameters:
+The machine is Dell Precision 5820 and has:
+
+* Intel Xeon W-2125 4 GHz (4 cores, 8 threads)
+* 32 GB RAM
+
+#### fio
+
+fio tests run with the following parameters
+
+#### Buffered I/0
+
+##### seqread
+
+```
+[global]
+name=btrfs-raid1-seqread
+filename=btrfs-raid1-seqread
+rw=read
+bs=64k
+direct=0
+numjobs=8
+time_based=1
+runtime=900
+
+[file1]
+size=50G
+ioengine=libaio
+```
+
+##### randread
+
+```
+[global]
+name=btrfs-raid1-randread
+filename=btrfs-raid1-randread
+rw=randread
+bs=64k
+direct=0
+numjobs=8
+time_based=1
+runtime=9000
+
+[file1]
+size=50G
+ioengine=libaio
+```
+
+#### Direct I/O
+
+##### seqread
 
 ```
 [global]
@@ -93,6 +145,8 @@ runtime=900
 size=50G
 ioengine=libaio
 ```
+
+##### randread
 
 ```
 [global]
@@ -114,7 +168,9 @@ ioengine=libaio
 
 With the standard PID read policy.
 
-#### fio seqread (direct=1)
+#### Direct I/O
+
+##### fio (seqread)
 
 ```
 Run status group 0 (all jobs):
@@ -127,7 +183,7 @@ Run status group 0 (all jobs):
    READ: bw=481MiB/s (505MB/s), 35.5MiB/s-101MiB/s (37.2MB/s-106MB/s), io=423GiB (454GB), run=900001-900023msec
 ```
 
-#### dstat seqread (direct=1)
+##### dstat (seqread)
 
 ```
 ----system---- --dsk/sdb-- --dsk/sdc-- --dsk/sdd--
@@ -157,7 +213,16 @@ Run status group 0 (all jobs):
 
 ### read-balancing-sorted-6
 
-#### dstat (direct=0)
+#### Buffered I/O
+
+##### fio (seqread)
+
+```
+Run status group 0 (all jobs):
+   READ: bw=1107MiB/s (1160MB/s), 138MiB/s-138MiB/s (145MB/s-145MB/s), io=973GiB (1044GB), run=900021-900028msec
+```
+
+##### dstat (seqread)
 
 ```
 ----system---- --dsk/sdb-- --dsk/sdc-- --dsk/sdd--
@@ -207,7 +272,9 @@ Run status group 0 (all jobs):
 19-01 21:07:14|  28M    0 :  15M    0 :  67M    0 
 ```
 
-#### fio seqread (direct=1)
+#### Direct I/O
+
+##### fio (seqread)
 
 ```
 Run status group 0 (all jobs):
@@ -220,7 +287,7 @@ Run status group 0 (all jobs):
    READ: bw=212MiB/s (223MB/s), 24.8MiB/s-27.9MiB/s (26.0MB/s-29.2MB/s), io=187GiB (200GB), run=900001-900063msec
 ```
 
-#### dstat seqread (direct=1)
+##### dstat (seqread)
 
 ```
 ----system---- --dsk/sdb-- --dsk/sdc-- --dsk/sdd--
