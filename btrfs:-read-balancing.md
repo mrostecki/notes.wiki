@@ -386,9 +386,11 @@ Run status group 0 (all jobs):
 [...]
 ```
 
-#### latency policy (in review)
+### latency policy (in review)
 
 Anand Jain's patch series https://patchwork.kernel.org/project/linux-btrfs/list/?series=412219
+
+#### Buffered I/O
 
 ##### fio (seqread)
 
@@ -453,3 +455,12 @@ Run status group 0 (all jobs):
 ```
 
 full log: https://susepaste.org/16928336
+
+#### Direct I/O
+
+##### fio (seqread)
+
+```
+Run status group 0 (all jobs):
+   READ: bw=520MiB/s (545MB/s), 64.9MiB/s-65.0MiB/s (68.1MB/s-68.2MB/s), io=457GiB (490GB), run=900001-900001msec
+```
