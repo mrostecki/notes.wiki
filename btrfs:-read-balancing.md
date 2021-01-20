@@ -388,7 +388,7 @@ Run status group 0 (all jobs):
 
 ### latency policy (in review)
 
-Anand Jain's patch series https://patchwork.kernel.org/project/linux-btrfs/list/?series=412219
+Anand Jain's patch series https://patchwork.kernel.org/project/linux-btrfs/patch/64bb4905dc4b77e9fa22d8ba2635a36d15a33469.1610324448.git.anand.jain@oracle.com/
 
 #### Buffered I/O
 
