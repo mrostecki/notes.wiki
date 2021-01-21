@@ -25,14 +25,10 @@ The second part is the policy which selects the mirror with the following steps:
 
 1. For each disk:
   * Check if it's non-rotational. If it's rotational, stop the step 1).
-  * Divide the queue length by the divisor.
-  * If number of inflight requests lower than queue depth, return the current disk and stop searching. If not found and divisor is greater than 1, decrease the divisor and repeat. If not found and divisor is 1, continue with the point 2).
+  * If number of inflight requests lower than queue depth, return the current disk and stop searching.
 2. For each disk:
   * Check if it's rotational.
-  * Divide the queue length by the divisor.
   * If number of inflight requests lower than queue depth, return the current disk and stop searching.
-    If not found and divisor is greater than 1, decrease the divisor and repeat.
-    If not found and divisor is 1, continue with the point 3).
 3. Return the next mirror (the last used + 1 % number of mirrors).
 
 ## Benchmarks
@@ -385,6 +381,47 @@ Run status group 0 (all jobs):
 19-01 17:27:31|3960k    0 : 996k    0 : 234M    0
 [...]
 ```
+
+### read-balancing-sorted-7
+
+#### Buffered I/O
+
+##### fio (seqread)
+
+```
+Run status group 0 (all jobs):
+   READ: bw=3620MiB/s (3796MB/s), 452MiB/s-452MiB/s (474MB/s-474MB/s), io=3182GiB (3416GB), run=900003-900012msec
+```
+
+##### dstat (seqread)
+
+```
+21-01 13:21:10|  11M    0 :  26M    0 : 498M    0
+21-01 13:21:11|  13M    0 :  26M    0 : 501M    0
+21-01 13:21:12|  12M    0 :  30M    0 : 496M    0
+21-01 13:21:13|  10M    0 :  29M    0 : 501M    0
+21-01 13:21:14|  12M    0 :  24M    0 : 496M    0
+21-01 13:21:15|9180k    0 :  26M    0 : 505M    0
+21-01 13:21:16|  11M    0 :  24M    0 : 477M    0
+21-01 13:21:17|7204k    0 :  23M    0 : 502M    0
+21-01 13:21:18|  12M    0 :  23M    0 : 493M    0
+21-01 13:21:19|  11M    0 :  25M    0 : 465M    0
+21-01 13:21:20|  16M    0 :  28M    0 : 513M    0
+21-01 13:21:21|9276k    0 :  30M    0 : 492M    0
+21-01 13:21:22|7228k    0 :  20M    0 : 487M    0
+21-01 13:21:23|  10M    0 :  21M    0 : 483M    0
+21-01 13:21:24|6264k    0 :  20M    0 : 494M    0
+21-01 13:21:25|  13M    0 :  18M    0 : 506M    0
+21-01 13:21:26|4428k    0 :  14M    0 : 500M    0
+21-01 13:21:27|  15M    0 :  33M    0 : 478M    0
+21-01 13:21:28|  10M    0 :  22M    0 : 499M    0
+21-01 13:21:29|  14M    0 :  26M    0 : 477M    0
+21-01 13:21:30|  12M    0 :  21M    0 : 503M    0
+21-01 13:21:31|  22M    0 :  32M    0 : 494M    0
+21-01 13:21:32|7844k    0 :  25M    0 : 481M    0 
+```
+
+Full log: https://paste.opensuse.org/5966640
 
 ### latency policy (in review)
 
