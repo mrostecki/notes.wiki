@@ -25,6 +25,30 @@ The second part is the policy which selects the mirror with the following steps:
 
 1. For each disk:
   * Check if it's non-rotational. If it's rotational, stop the step 1).
+  * Divide the queue length by the divisor.
+  * If number of inflight requests lower than queue depth, return the current disk and stop searching. If not found and divisor is greater than 1, decrease the divisor and repeat. If not found and divisor is 1, continue with the point 2).
+2. For each disk:
+  * Check if it's rotational.
+  * Divide the queue length by the divisor.
+  * If number of inflight requests lower than queue depth, return the current disk and stop searching.
+    If not found and divisor is greater than 1, decrease the divisor and repeat.
+    If not found and divisor is 1, continue with the point 3).
+3. Return the next mirror (the last used + 1 % number of mirrors).
+
+### read-balancing-sorted-7
+
+This branch consists of two implementation parts:
+
+* Sorting stripes in chunks during `read_one_chunk` according to:
+  * nonrot/rot
+  * queue depth
+  * optimal I/O size
+
+The second part is the policy which selects the mirror with the following steps:
+
+1. For each disk:
+  * Check if it's non-rotational. If it's rotational, stop the step 1).
+  * Multiply the queue length by 6.
   * If number of inflight requests lower than queue depth, return the current disk and stop searching.
 2. For each disk:
   * Check if it's rotational.
