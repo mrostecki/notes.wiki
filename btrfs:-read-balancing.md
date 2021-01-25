@@ -67,8 +67,8 @@ The common part of all the implementations is sorting devices in the BTRFS files
 
 ### read-balancing-roundrobin-timeslice
 
-https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-roundrobin-timeslice
-https://github.com/mrostecki/btrfs-devel/tree/read-balancing-roundrobin-timeslice
+* https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-roundrobin-timeslice
+* https://github.com/mrostecki/btrfs-devel/tree/read-balancing-roundrobin-timeslice
 
 Same as `read-balancing-roundrobin`, but the selected mirror is used for the given slice of time, to avoid too frequent switches. By default, the timeslice is 100ms.
 
