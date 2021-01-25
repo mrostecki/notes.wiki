@@ -107,3 +107,39 @@ Full log: https://paste.opensuse.org/27919783
 ### read-balanding-load
 
 ### read-balancing-load-timeslice
+
+#### SSD + 2 HDDs
+
+##### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=473MiB/s (496MB/s), 473MiB/s-473MiB/s (496MB/s-496MB/s), io=50.0GiB (53.7GB), run=108195-108195msec
+```
+
+##### dstat
+
+```
+# dstat -tdD sdb,sdc,sdd
+----system---- --dsk/sdb-----dsk/sdc-----dsk/sdd--
+     time     | read  writ: read  writ: read  writ 
+26-01 00:23:10|   0     0 :   0     0 :  47M    0 
+26-01 00:23:11|   0     0 :  16M    0 : 400M    0 
+26-01 00:23:12|3840k    0 :  17M    0 : 288M    0 
+26-01 00:23:13|  73M    0 : 112k    0 : 376M    0 
+26-01 00:23:14|  75M    0 :  80k    0 : 365M    0 
+26-01 00:23:15|  32M    0 :  32k    0 : 450M    0 
+26-01 00:23:16|  64M    0 :  80k    0 : 384M    0 
+26-01 00:23:17|  96M    0 : 112k    0 : 324M    0 
+26-01 00:23:18|  32M    0 :  48k    0 : 436M    0 
+26-01 00:23:19|  50M    0 :  64k    0 : 422M    0 
+[...]
+26-01 00:23:55|  87M    0 :  96k    0 : 356M    0 
+26-01 00:23:56|   0     0 :   0     0 : 517M    0 
+26-01 00:23:57|   0     0 :   0     0 : 514M    0 
+26-01 00:23:58|  81M    0 : 128k    0 : 356M    0 
+```
+
+Reads mostly from the SSD, but spreads a bit of the load to HDDs as well.
+
+Full log: https://paste.opensuse.org/69605941
