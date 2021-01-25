@@ -106,6 +106,11 @@ Full log: https://paste.opensuse.org/27919783
 
 ### read-balanding-load
 
+* https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-load
+* https://github.com/mrostecki/btrfs-devel/tree/read-balancing-load
+
+This implementation iterates over all mirrors and picks the one which has the lowest number of inflight I/O requests.
+
 #### SSD + 2 HDDs
 
 ##### fio
@@ -142,6 +147,11 @@ It's not utilizing the SSD properly. It seems like it's caused by too frequent s
 Full log: https://paste.opensuse.org/43524575
 
 ### read-balancing-load-timeslice
+
+* https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-load-timeslice
+* https://github.com/mrostecki/btrfs-devel/tree/read-balancing-load-timeslice
+
+Same as `read-balancing-roundrobin`, but the selected mirror is used for the given slice of time, to avoid too frequent switches. By default, the timeslice is 100ms.
 
 #### SSD + 2 HDDs
 
