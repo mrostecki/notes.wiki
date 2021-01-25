@@ -72,14 +72,16 @@ The common part of all the implementations is sorting devices in the BTRFS files
 
 Same as `read-balancing-roundrobin`, but the selected mirror is used for the given slice of time, to avoid too frequent switches. By default, the timeslice is 100ms.
 
-#### fio
+#### SSD + 2 HDDs
+
+##### fio
 
 ```
 Run status group 0 (all jobs):
    READ: bw=474MiB/s (497MB/s), 474MiB/s-474MiB/s (497MB/s-497MB/s), io=50.0GiB (53.7GB), run=107934-107934msec
 ```
 
-#### dstat
+##### dstat
 
 ```
 hal9k:~ # dstat -tdD sdb,sdc,sdd
