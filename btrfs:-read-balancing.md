@@ -106,6 +106,41 @@ Full log: https://paste.opensuse.org/27919783
 
 ### read-balanding-load
 
+#### SSD + 2 HDDs
+
+##### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=149MiB/s (156MB/s), 149MiB/s-149MiB/s (156MB/s-156MB/s), io=50.0GiB (53.7GB), run=344034-344034mse
+```
+
+##### dstat
+
+```
+# dstat -tdD sdb,sdc,sdd
+----system---- --dsk/sdb-----dsk/sdc-----dsk/sdd--
+     time     | read  writ: read  writ: read  writ
+26-01 00:42:03|  11M    0 :2352k    0 :9725B    0 
+26-01 00:42:04|   0     0 :   0     0 :   0     0 
+26-01 00:42:05|   0     0 :   0     0 :   0     0 
+26-01 00:42:06|  18M    0 :8896k    0 :  24M    0 
+26-01 00:42:07|  51M    0 :  28M    0 :  66M    0 
+26-01 00:42:08|  49M    0 :  29M    0 :  69M    0 
+26-01 00:42:09|  59M    0 :  30M    0 :  71M    0 
+26-01 00:42:10|  59M    0 :  30M    0 :  69M    0 
+26-01 00:42:11|  58M    0 :  30M    0 :  71M    0 
+26-01 00:42:12|  51M    0 :  29M    0 :  64M    0 
+26-01 00:42:13|  56M    0 :  30M    0 :  62M    0 
+26-01 00:42:14|  56M    0 :  30M    0 :  68M    0 
+26-01 00:42:15|  52M    0 :  29M    0 :  69M    0 
+[...]
+```
+
+It's not utilizing the SSD properly. It seems like it's caused by too frequent switch of devices.
+
+Full log: https://paste.opensuse.org/43524575
+
 ### read-balancing-load-timeslice
 
 #### SSD + 2 HDDs
