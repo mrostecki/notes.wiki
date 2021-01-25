@@ -84,7 +84,7 @@ Run status group 0 (all jobs):
 ##### dstat
 
 ```
-hal9k:~ # dstat -tdD sdb,sdc,sdd
+# dstat -tdD sdb,sdc,sdd
 ----system---- --dsk/sdb-----dsk/sdc-----dsk/sdd--
      time     | read  writ: read  writ: read  writ
 25-01 23:24:34|   0     0 :   0     0 : 490M    0 
