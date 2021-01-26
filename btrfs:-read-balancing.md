@@ -423,3 +423,40 @@ Run status group 0 (all jobs):
 Seems to mostly utilize the second disk (not fully though) and spread some load to the first one.
 
 Full log: https://paste.opensuse.org/6892157
+
+### Anand Jain's latency policy
+
+#### 2 HDDs
+
+##### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=217MiB/s (227MB/s), 217MiB/s-217MiB/s (227MB/s-227MB/s), io=50.0GiB (53.7GB), run=236351-236351msec
+```
+
+##### dstat
+
+```
+# dstat -tdD sdb,sdc
+----system---- --dsk/sdb-----dsk/sdc--
+     time     | read  writ: read  writ
+26-01 14:38:53| 560k    0 :6007B    0 
+26-01 14:38:54|   0     0 :   0     0 
+26-01 14:38:55|   0     0 :   0     0 
+26-01 14:38:56|   0     0 :   0     0 
+26-01 14:38:57|   0     0 :   0     0 
+26-01 14:38:58| 153M    0 :   0     0 
+26-01 14:38:59| 174M    0 :  22M    0 
+26-01 14:39:00| 187M    0 :  18M    0 
+26-01 14:39:01| 173M    0 :  13M    0 
+26-01 14:39:02| 221M    0 :   0     0 
+26-01 14:39:03| 221M    0 :   0     0 
+26-01 14:39:04| 218M    0 :   0     0 
+26-01 14:39:05| 217M    0 :   0     0 
+26-01 14:39:06| 216M    0 :   0     0 
+26-01 14:39:07| 138M    0 :9040k    0 
+26-01 14:39:08| 217M    0 :   0     0 
+```
+
+Sticks to only one HDD, but utilizes it fully.
