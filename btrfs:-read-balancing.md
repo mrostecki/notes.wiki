@@ -354,7 +354,7 @@ Full log: https://paste.opensuse.org/34835601
 * https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-load-timeslice
 * https://github.com/mrostecki/btrfs-devel/tree/read-balancing-load-timeslice
 
-Same as `read-balancing-roundrobin`, but the selected mirror is used for the given slice of time, to avoid too frequent switches. By default, the timeslice is 100ms.
+Same as `read-balancing-load`, but the selected mirror is used for the given slice of time, to avoid too frequent switches. By default, the timeslice is 100ms.
 
 #### SSD + 2 HDDs
 
