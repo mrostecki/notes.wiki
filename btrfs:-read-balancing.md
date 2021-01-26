@@ -57,6 +57,9 @@ The common part of all the implementations is sorting devices in the BTRFS files
 
 ### read-balancing-roundrobin
 
+* https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-roundrobin
+* https://github.com/mrostecki/btrfs-devel/tree/read-balancing-roundrobin
+
 1. For each disk:
   * Check if it's non-rotational. If it's rotational, stop the step 1).
   * If number of inflight requests lower than queue depth, return the current disk and stop searching. If not found and divisor is greater than 1, decrease the divisor and repeat. If not found and divisor is 1, continue with the point 2).
