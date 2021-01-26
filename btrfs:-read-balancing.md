@@ -317,6 +317,38 @@ It's not utilizing the SSD properly. It seems like it's caused by too frequent s
 
 Full log: https://paste.opensuse.org/43524575
 
+#### 2 HDDs
+
+##### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=142MiB/s (149MB/s), 142MiB/s-142MiB/s (149MB/s-149MB/s), io=50.0GiB (53.7GB), run=361521-361521msec
+```
+
+#### dstat
+
+```
+# dstat -tdD sdb,sdc
+----system---- --dsk/sdb-----dsk/sdc--
+     time     | read  writ: read  writ
+26-01 13:03:16|  73M    0 :  31M    0 
+26-01 13:03:17|  97M    0 :  41M    0 
+26-01 13:03:18|  96M    0 :  43M    0 
+26-01 13:03:19| 106M    0 :  43M    0 
+26-01 13:03:20| 104M    0 :  43M    0 
+26-01 13:03:21|  85M    0 :  41M    0 
+26-01 13:03:22| 102M    0 :  43M    0 
+26-01 13:03:23| 116M    0 :  47M    0 
+26-01 13:03:24| 109M    0 :  46M    0 
+26-01 13:03:25| 104M    0 :  44M    0 
+[...]
+```
+
+Seems to fully utilize the first disk and spread some load to the second one.
+
+Full log: https://paste.opensuse.org/34835601
+
 ### read-balancing-load-timeslice
 
 * https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-load-timeslice
