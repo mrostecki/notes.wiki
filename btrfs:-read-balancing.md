@@ -47,6 +47,40 @@ Sector size (logical/physical): 512 bytes / 4096 bytes
 I/O size (minimum/optimal): 4096 bytes / 4096 bytes
 ```
 
+## The current performance
+
+The current `misc-next` branch has the following benchmark results.
+
+### SSD + 2 HDDs
+
+#### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=221MiB/s (232MB/s), 221MiB/s-221MiB/s (232MB/s-232MB/s), io=50.0GiB (53.7GB), run=231853-231853msec
+```
+
+#### dstat
+
+```
+# dstat -tdD sdb,sdc,sdd
+----system---- --dsk/sdb-----dsk/sdc-----dsk/sdd--
+     time     | read  writ: read  writ: read  writ
+26-01 10:19:58|   0     0 :   0     0 : 257M    0 
+26-01 10:19:59|   0     0 :   0     0 : 512M    0 
+26-01 10:20:00| 218M    0 :   0     0 : 256k    0 
+26-01 10:20:01| 217M    0 :   0     0 : 240k    0 
+26-01 10:20:02| 221M    0 :   0     0 : 256k    0 
+26-01 10:20:03| 221M    0 :   0     0 : 256k    0 
+26-01 10:20:04| 220M    0 :   0     0 : 256k    0 
+26-01 10:20:05| 218M    0 :   0     0 : 272k    0 
+26-01 10:20:06| 221M    0 :   0     0 : 256k    0 
+```
+
+It usually sticks to one disk at time (and the choice of the disk is random).
+
+Full log: https://paste.opensuse.org/34260809
+
 ## Implementations
 
 The common part of all the implementations is sorting devices in the BTRFS filesystem by the following criteria:
