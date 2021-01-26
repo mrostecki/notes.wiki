@@ -65,6 +65,39 @@ The common part of all the implementations is sorting devices in the BTRFS files
   * If number of inflight requests lower than queue depth, return the current disk and stop searching.
 3. Otherwise, return the next mirror (the last used + 1 % number of mirrors).
 
+#### SSD + 2 HDDs
+
+##### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=179MiB/s (188MB/s), 179MiB/s-179MiB/s (188MB/s-188MB/s), io=50.0GiB (53.7GB), run=285538-285538msec
+```
+
+##### dstat
+
+```
+# dstat -tdD sdb,sdc,sdd
+----system---- --dsk/sdb-----dsk/sdc-----dsk/sdd--
+     time     | read  writ: read  writ: read  writ
+26-01 01:00:29|2048k    0 :1024k    0 :6432k    0 
+26-01 01:00:30|  63M    0 :  36M    0 :  73M    0 
+26-01 01:00:31|  63M    0 :  36M    0 :  86M    0 
+26-01 01:00:32|  66M    0 :  34M    0 :  75M    0 
+26-01 01:00:33|  64M    0 :  34M    0 :  75M    0 
+26-01 01:00:34|  70M    0 :  37M    0 :  79M    0 
+26-01 01:00:35|  77M    0 :  39M    0 :  85M    0 
+26-01 01:00:36|  66M    0 :  38M    0 :  82M    0 
+26-01 01:00:37|  58M    0 :  38M    0 :  87M    0 
+26-01 01:00:38|  65M    0 :  39M    0 :  89M    0 
+26-01 01:00:39|  57M    0 :  37M    0 :  76M    0 
+26-01 01:00:40|  60M    0 :  40M    0 :  85M    0 
+```
+
+It's not utilizing the SSD properly. It seems like it's caused by too frequent switch of devices.
+
+Full log: https://paste.opensuse.org/98022599
+
 ### read-balancing-roundrobin-timeslice
 
 * https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-roundrobin-timeslice
@@ -104,7 +137,7 @@ It sticks to the SSD disk the whole time.
 
 Full log: https://paste.opensuse.org/27919783
 
-### read-balanding-load
+### read-balancing-load
 
 * https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-load
 * https://github.com/mrostecki/btrfs-devel/tree/read-balancing-load
