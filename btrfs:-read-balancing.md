@@ -238,6 +238,43 @@ It sticks to the SSD disk the whole time.
 
 Full log: https://paste.opensuse.org/27919783
 
+#### 2 HDDs
+
+##### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=110MiB/s (115MB/s), 110MiB/s-110MiB/s (115MB/s-115MB/s), io=50.0GiB (53.7GB), run=466908-466908msec
+```
+
+##### dstat
+
+```
+# dstat -tdD sdb,sdc
+----system---- --dsk/sdb-----dsk/sdc--
+     time     | read  writ: read  writ
+26-01 12:17:31|   0     0 :  16k    0 
+26-01 12:17:32|   0     0 :  95M    0 
+26-01 12:17:33|6288k    0 :  93M    0 
+26-01 12:17:34|   0     0 :  93M    0 
+26-01 12:17:35|  24M    0 :  98M    0 
+26-01 12:17:36|8208k    0 :  91M    0 
+26-01 12:17:37|   0     0 :  98M    0 
+26-01 12:17:38|8208k    0 :  92M    0 
+26-01 12:17:39|  25M    0 :  89M    0 
+26-01 12:17:40|8208k    0 :  97M    0 
+26-01 12:17:41|  16M    0 :  96M    0 
+26-01 12:17:42|  25M    0 :  95M    0 
+26-01 12:17:43|  33M    0 :  93M    0 
+26-01 12:17:44|  83M    0 :  68M    0 
+26-01 12:17:45|  44M    0 :  91M    0 
+26-01 12:17:46|   0     0 :  92M    0 
+```
+
+It sticks mostly to the faster HDD. What's worrying me there is that it does not utilize the first HDD properly.
+
+Full log: https://paste.opensuse.org/28136912
+
 ### read-balancing-load
 
 * https://gitlab.com/vadorovsky/btrfs-devel/-/tree/read-balancing-load
