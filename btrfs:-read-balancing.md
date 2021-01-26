@@ -81,6 +81,38 @@ It usually sticks to one disk at time (and the choice of the disk is random).
 
 Full log: https://paste.opensuse.org/34260809
 
+### 2 HHDs
+
+#### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=105MiB/s (110MB/s), 105MiB/s-105MiB/s (110MB/s-110MB/s), io=50.0GiB (53.7GB), run=489739-489739msec
+```
+
+#### dstat
+
+```
+# dstat -tdD sdb,sdc
+----system---- --dsk/sdb-----dsk/sdc--
+     time     | read  writ: read  writ
+26-01 10:41:04|   0     0 :  15M    0
+26-01 10:41:05|   0     0 : 101M    0
+26-01 10:41:06|   0     0 :  99M    0
+26-01 10:41:07|   0     0 : 105M    0
+26-01 10:41:08|   0     0 : 108M    0
+26-01 10:41:09|   0     0 : 104M    0
+26-01 10:41:10|   0     0 : 108M    0
+26-01 10:41:11|   0     0 : 106M    0
+26-01 10:41:12|   0  4076k:  86M 4076k
+26-01 10:41:13|   0     0 : 110M    0 
+[...]
+```
+
+It usually sticks to one disk at time (and the choice of the disk is random).
+
+Full log: https://paste.opensuse.org/95696765
+
 ## Implementations
 
 The common part of all the implementations is sorting devices in the BTRFS filesystem by the following criteria:
