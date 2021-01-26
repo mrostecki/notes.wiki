@@ -391,3 +391,35 @@ Run status group 0 (all jobs):
 Reads mostly from the SSD, but spreads a bit of the load to HDDs as well.
 
 Full log: https://paste.opensuse.org/69605941
+
+#### 2 HDDs
+
+##### fio
+
+```
+Run status group 0 (all jobs):
+   READ: bw=114MiB/s (119MB/s), 114MiB/s-114MiB/s (119MB/s-119MB/s), io=50.0GiB (53.7GB), run=449619-449619msec
+```
+
+##### dstat
+
+```
+# dstat -tdD sdb,sdc
+----system---- --dsk/sdb-----dsk/sdc--
+     time     | read  writ: read  writ
+26-01 13:25:31|  25M    0 :2912k    0
+26-01 13:25:32|  27M    0 :  88M    0
+26-01 13:25:33|  24M    0 :  88M    0
+26-01 13:25:34|  48M    0 :  93M    0
+26-01 13:25:35|   0     0 :  93M    0
+26-01 13:25:36|  56M    0 :  86M    0
+26-01 13:25:37|  25M    0 :  91M    0
+26-01 13:25:38|  64M    0 :  79M    0
+26-01 13:25:39|  24M    0 :  95M    0
+26-01 13:25:40|   0     0 :  96M    0 
+[...]
+```
+
+Seems to mostly utilize the second disk (not fully though) and spread some load to the first one.
+
+Full log: https://paste.opensuse.org/6892157
